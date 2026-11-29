@@ -1,10 +1,21 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "serious-straws",
+  "main": "src/index.js",
   "compatibility_date": "2026-11-01",
+  "workers_dev": false,
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/admin", "/admin/*", "/api/*", "/img/*"]
+  },
+  "vars": {
+    // Owner login: only this email can use /admin (comma-separate to add more)
+    "ADMIN_EMAIL": "morleysutherland@ts.co.nz",
+    // Filled in once Cloudflare Access is set up for /admin
+    "ACCESS_TEAM": "",
+    "ACCESS_AUD": ""
   },
   "d1_databases": [
     { "binding": "DB", "database_name": "serious-straws", "database_id": "21798fa2-11dd-4b9a-80b2-39f044127127" }

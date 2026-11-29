@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Manage hats | Serious Straws</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--paper:#f3ecde;--card:#fffdf8;--ink:#30382e;--olive:#687253;--clay:#a65e44;--sand:#d8bd92;--sea:#476c68;--mut:#5d6358;--line:#30382e26;--ok:#2f6b3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:Georgia,serif;font-weight:400;margin:0}
+h1{font-size:26px}h2{font-size:24px;margin-bottom:12px}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--paper);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 16px}
+.top .who{font-size:14px;opacity:.85;margin-right:auto}
+.top a{color:var(--paper)}
+main{max-width:980px;margin:0 auto;padding:18px 14px 80px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 20px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.alt{background:#fff;color:var(--ink)}.btn.danger{background:#fff;color:#8a2a17;border-color:#8a2a17}
+.btn.small{min-height:44px;padding:0 14px;font-size:15px}
+.btn:disabled{opacity:.5;cursor:wait}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 16px}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.thumb{width:72px;height:72px;border-radius:8px;object-fit:cover;background:var(--sand);display:grid;place-items:center;font-size:12px;color:var(--mut);text-align:center}
+.row b{display:block;font-size:18px}
+.meta{font-size:14px;color:var(--mut)}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-right:6px}
+.s-live{background:#dfe9d5;color:var(--ok)}.s-draft{background:#ece6d6;color:#6b5b2b}.s-sold_out{background:#f3dcd3;color:#8a2a17}.s-hidden{background:#e3e3e3;color:#555}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mv{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+/* editor */
+#ed{position:fixed;inset:0;z-index:10;background:#0006;display:none;overflow:auto;padding:16px}
+#ed.open{display:block}
+.sheet{max-width:720px;margin:0 auto;background:var(--card);border-radius:16px;padding:20px}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700}
+.hint{font-weight:400;font-size:14px;color:var(--mut)}
+input[type=text],input[type=number],select,textarea{min-height:50px;padding:10px 12px;border:1px solid #30382e55;border-radius:10px;background:#fff;color:var(--ink);font-size:17px;width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.status label{position:relative;font-weight:600}
+.status input{position:absolute;opacity:0}
+.status span{display:grid;place-items:center;min-height:50px;border:2px solid var(--line);border-radius:10px;text-align:center;padding:4px;background:#fff;cursor:pointer}
+.status input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}
+.status input:focus-visible+span{outline:3px solid var(--clay)}
+.check{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px}
+.check input{width:26px;height:26px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.ph{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ph img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.ph .tag{position:absolute;top:6px;left:6px;background:var(--ink);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px}
+.ph .pa{display:flex;gap:4px;padding:6px}
+.ph .pa button{flex:1;min-height:40px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer}
+.drop{display:grid;place-items:center;gap:6px;min-height:130px;border:2px dashed #30382e66;border-radius:10px;cursor:pointer;text-align:center;padding:10px;background:#fff;font-weight:700}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;position:sticky;bottom:-20px;background:var(--card);padding:12px 0 4px;border-top:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;z-index:30;display:none;max-width:92vw}
+#toast.err{background:#8a2a17}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:24px;text-align:center}
+@media(max-width:600px){.row{grid-template-columns:60px minmax(0,1fr)}.row .acts{grid-column:1/-1;justify-content:flex-start}.thumb{width:60px;height:60px}.two{grid-template-columns:minmax(0,1fr)}.status{grid-template-columns:repeat(2,minmax(0,1fr))}#ed{padding:0}.sheet{border-radius:0;min-height:100%}}
+</style>
+</head>
+<body>
+<div class="top"><h1>Serious Straws hats</h1><span class="who" id="who"></span><a href="/" target="_blank" rel="noopener">View website</a></div>
+<main>
+ <div class="bar"><p style="margin:0">Hats marked <b>On website</b> show to customers. <b>Featured</b> hats always show first; the rest change order every day.</p><button class="btn" id="add">+ Add a hat</button></div>
+ <div class="list" id="list"><p>Loading your hats…</p></div>
+</main>
+
+<div id="ed" role="dialog" aria-modal="true" aria-labelledby="edt">
+ <div class="sheet">
+  <h2 id="edt">Edit hat</h2>
+  <form id="f" novalidate>
+   <label>Name<input type="text" id="name" maxlength="80" placeholder="e.g. Wide-brim garden hat" required></label>
+   <div class="two">
+    <label>Section<select id="category"></select></label>
+    <label>Price (NZ$) <span class="hint">Leave empty to say "price in store"</span><input type="number" id="price" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 89"></label>
+   </div>
+   <label>Description <span class="hint">One or two sentences: material, shape, who it suits</span><textarea id="description" rows="3" maxlength="600"></textarea></label>
+   <div class="two">
+    <label>Sizes <span class="hint">e.g. S, M, L or 56–60 cm</span><input type="text" id="sizes" maxlength="120"></label>
+    <label>How many in stock <span class="hint">Optional</span><input type="number" id="stock" min="0" step="1" inputmode="numeric"></label>
+   </div>
+   <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:6px">Show on website?</legend>
+    <div class="status">
+     <label><input type="radio" name="status" value="live"><span>On website</span></label>
+     <label><input type="radio" name="status" value="sold_out"><span>Sold out</span></label>
+     <label><input type="radio" name="status" value="draft"><span>Draft</span></label>
+     <label><input type="radio" name="status" value="hidden"><span>Hidden</span></label>
+    </div>
+   </fieldset>
+   <label class="check"><input type="checkbox" id="featured"> Featured: always show near the top</label>
+   <div>
+    <b>Photos</b> <span class="hint">The first photo is the main one. Any size is fine; they're shrunk automatically.</span>
+    <div class="photos" id="photos" style="margin-top:8px"></div>
+   </div>
+   <div class="foot">
+    <button type="button" class="btn danger small" id="del">Delete hat</button>
+    <span style="display:flex;gap:10px"><button type="button" class="btn alt" id="cancel">Close</button><button type="submit" class="btn" id="save">Save</button></span>
+   </div>
+  </form>
+ </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LABEL={live:'On website',sold_out:'Sold out',draft:'Draft',hidden:'Hidden'};
+let hats=[],cats=[],editing=null,busy=false;
+function toast(msg,err){const t=$('toast');t.textContent=msg;t.className=err?'err':'';t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',err?6000:3000)}
+async function api(path,opts={}){const r=await fetch('/admin/api/'+path,opts);let d={};try{d=await r.json()}catch(e){}
+ if(!r.ok){if(r.status===401)throw new Error('Your login has expired. Refresh the page to sign in again.');throw new Error(d.error||'That didn\'t save. Check your connection and try again.')}return d}
+async function load(){try{const d=await api('hats');hats=d.hats;cats=d.categories;$('who').textContent='Signed in as '+d.email;draw();
+ $('category').innerHTML=cats.map(c=>`<option>${esc(c)}</option>`).join('')}catch(e){$('list').innerHTML=`<p>${esc(e.message)}</p>`}}
+function draw(){$('list').innerHTML=hats.length?hats.map((h,i)=>`<div class="row">
+ ${h.photos[0]?`<img class="thumb" src="${esc(h.photos[0].thumb)}" alt="">`:`<div class="thumb">No photo</div>`}
+ <div><b>${esc(h.name)}</b><span class="pill s-${h.status}">${LABEL[h.status]}</span>${h.featured?'<span class="pill" style="background:#f3e5c0">Featured</span>':''}
+ <div class="meta">${esc(h.category)} · ${h.price_cents!=null?'$'+(h.price_cents/100).toFixed(2):'Price in store'} · ${h.photos.length} photo${h.photos.length===1?'':'s'}</div></div>
+ <div class="acts"><button class="mv" data-mv="up" data-id="${h.id}" aria-label="Move ${esc(h.name)} up">↑</button><button class="mv" data-mv="down" data-id="${h.id}" aria-label="Move ${esc(h.name)} down">↓</button><button class="btn small" data-edit="${i}">Edit</button></div></div>`).join('')
+ :'<div class="empty"><p>No hats yet.</p><button class="btn" onclick="document.getElementById(\'add\').click()">+ Add your first hat</button></div>'}
+$('list').addEventListener('click',async e=>{const ed=e.target.closest('[data-edit]');if(ed)return open(hats[+ed.dataset.edit]);
+ const mv=e.target.closest('[data-mv]');if(mv){try{await api(`hats/${mv.dataset.id}/move`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({dir:mv.dataset.mv})});await load()}catch(err){toast(err.message,1)}}});
+function open(h){editing=h?{...h}:{id:null,name:'',category:cats[0],description:'',price_cents:null,sizes:'',stock:null,status:'live',featured:false,photos:[]};
+ $('edt').textContent=h?'Edit hat':'Add a hat';$('name').value=editing.name;$('category').value=editing.category;$('description').value=editing.description;
+ $('price').value=editing.price_cents!=null?editing.price_cents/100:'';$('sizes').value=editing.sizes||'';$('stock').value=editing.stock??'';
+ document.querySelector(`[name=status][value=${editing.status}]`).checked=true;$('featured').checked=!!editing.featured;$('del').style.display=h?'':'none';
+ drawPhotos();$('ed').classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>$('name').focus(),50)}
+function close(){$('ed').classList.remove('open');document.body.style.overflow='';editing=null}
+function drawPhotos(){$('photos').innerHTML=editing.photos.map((p,i)=>`<div class="ph"><img src="${esc(p.thumb)}" alt="">${i?'':'<span class="tag">Main</span>'}<div class="pa">${i?`<button type="button" data-first="${p.id}">Make main</button>`:''}<button type="button" data-rm="${p.id}">Remove</button></div></div>`).join('')
+ +`<label class="drop"><input type="file" id="files" accept="image/*" multiple><span style="font-size:30px">+</span><span>Add photos</span><span class="hint">Take a photo or choose from your library</span></label>`;
+ $('files').onchange=e=>upload([...e.target.files])}
+function body(){return JSON.stringify({name:$('name').value,category:$('category').value,description:$('description').value,price:$('price').value,sizes:$('sizes').value,stock:$('stock').value,status:document.querySelector('[name=status]:checked').value,featured:$('featured').checked})}
+async function save(quiet){if(!$('name').value.trim()){toast('Give the hat a name first.',1);$('name').focus();return false}
+ if(editing.id)await api('hats/'+editing.id,{method:'PUT',headers:{'content-type':'application/json'},body:body()});
+ else{const d=await api('hats',{method:'POST',headers:{'content-type':'application/json'},body:body()});editing.id=d.id;$('del').style.display=''}
+ if(!quiet){const st=document.querySelector('[name=status]:checked').value;toast(st==='live'?'Saved. It\'s on the website now.':st==='sold_out'?'Saved. Shown as sold out.':'Saved. Not shown on the website.')}return true}
+$('f').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;busy=true;$('save').disabled=true;try{if(await save()){await load();close()}}catch(err){toast(err.message,1)}finally{busy=false;$('save').disabled=false}});
+$('add').onclick=()=>open(null);$('cancel').onclick=async()=>{close();await load()};
+$('ed').addEventListener('click',e=>{if(e.target===$('ed'))$('cancel').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&editing)$('cancel').click()});
+$('del').onclick=async()=>{if(!editing.id||!confirm(`Delete "${editing.name}" and its photos? This can't be undone.`))return;
+ try{await api('hats/'+editing.id,{method:'DELETE'});toast('Deleted.');close();await load()}catch(err){toast(err.message,1)}};
+$('photos').addEventListener('click',async e=>{const rm=e.target.closest('[data-rm]'),fi=e.target.closest('[data-first]');if(!rm&&!fi)return;
+ try{if(rm){if(!confirm('Remove this photo?'))return;await api('photos/'+rm.dataset.rm,{method:'DELETE'})}else await api(`photos/${fi.dataset.first}/first`,{method:'POST'});await refreshPhotos()}catch(err){toast(err.message,1)}});
+async function refreshPhotos(){const d=await api('hats');hats=d.hats;const h=hats.find(x=>x.id===editing.id);if(h)editing.photos=h.photos;drawPhotos()}
+// shrink a photo in the browser: large up to 1600px, thumbnail 600px
+async function shrink(file,max){let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){bmp=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error(`Couldn't open ${file.name}. Try a JPEG or PNG photo.`));i.src=URL.createObjectURL(file)})}
+ const w0=bmp.width,h0=bmp.height,s=Math.min(1,max/Math.max(w0,h0)),w=Math.round(w0*s),h=Math.round(h0*s);
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(bmp,0,0,w,h);
+ let blob=await new Promise(r=>c.toBlob(r,'image/webp',0.82));if(!blob||blob.type!=='image/webp')blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.85));
+ return {blob,w,h}}
+async function upload(files){if(!files.length)return;try{if(!editing.id&&!(await save(true)))return}catch(err){toast(err.message,1);return}
+ let done=0;for(const f of files){toast(`Adding photo ${done+1} of ${files.length}…`);
+  try{const L=await shrink(f,1600),T=await shrink(f,600);const fd=new FormData();
+   fd.append('large',new File([L.blob],'l',{type:L.blob.type}));fd.append('thumb',new File([T.blob],'t',{type:T.blob.type}));fd.append('width',L.w);fd.append('height',L.h);fd.append('alt',$('name').value);
+   await api(`hats/${editing.id}/photos`,{method:'POST',body:fd});done++}catch(err){toast(err.message||`Couldn't add ${f.name}.`,1)}}
+ await refreshPhotos();if(done)toast(done===1?'Photo added.':`${done} photos added.`)}
+load();
+}
+</script>
+</body>
+</html>

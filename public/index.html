@@ -68,6 +68,8 @@ nav{display:flex;gap:4px 22px;flex-wrap:wrap}nav a{text-decoration:none;font-wei
 .tile:hover .art{transform:translateY(-3px)}
 .tile:focus-visible{outline:3px solid var(--clay);outline-offset:4px}
 .tile .art svg,.tile .art img{width:86%;height:86%;object-fit:contain}
+.tile .art.ph img{width:100%;height:100%;object-fit:cover}
+.lb .art{position:relative}.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;gap:8px;justify-content:center}.dots button{width:14px;height:14px;border-radius:50%;border:2px solid #fff;background:#0004;cursor:pointer;padding:0}.dots button[aria-pressed=true]{background:#fff}
 .tile h3{margin:14px 0 2px}.tile .cat{font-size:14px;color:var(--clay);font-weight:700}
 .tile p{font-size:15px;color:var(--mut);margin:4px 0 0}
 .note{font-size:14px;color:var(--mut);margin-top:22px}
@@ -75,7 +77,7 @@ nav{display:flex;gap:4px 22px;flex-wrap:wrap}nav a{text-decoration:none;font-wei
 dialog{border:0;padding:0;max-width:min(940px,94vw);width:100%;background:var(--card);color:var(--ink);border-radius:6px}
 dialog::backdrop{background:#1d221bcc}
 .lb{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-.lb .art{display:grid;place-items:center;min-height:360px}.lb .art svg,.lb .art img{width:92%;height:auto;max-height:70vh}
+.lb .art{display:grid;place-items:center;min-height:360px}.lb .art svg{width:92%;height:auto;max-height:70vh}.lb .art img{width:100%;height:100%;max-height:78vh;object-fit:contain}
 .lb .txt{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:6px}
 dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);font-size:22px;cursor:pointer}
 .lb .nav{display:flex;gap:8px;margin-top:auto;padding-top:16px}
@@ -160,7 +162,7 @@ footer .brand{color:#f3ecde;font-size:26px}
   </div>
   <div class="chips" role="group" aria-label="Filter hats" id="chips"></div>
   <div class="grid" id="grid"></div>
-  <p class="note">Shown as illustrations while we photograph the range. Styles, colours and stock change through the season, so ask in store.</p>
+  <p class="note" id="illnote">Shown as illustrations while we photograph the range. Styles, colours and stock change through the season, so ask in store.</p>
  </div>
 </section>
 
@@ -304,26 +306,33 @@ function art(type,i){let p=`<defs><pattern id="w${i}" width="6" height="6" patte
   s=`<ellipse cx="150" cy="180" rx="${rx}" ry="36" fill="#453b2a" opacity=".13"/><ellipse cx="150" cy="166" rx="${rx}" ry="42" fill="${f}" stroke="#947043"/><ellipse cx="150" cy="166" rx="${rx-10}" ry="35" fill="none" stroke="#a77e4b"/><path d="${crown}" fill="${f}" stroke="#947043"/><path d="M94 138Q150 156 206 138L209 155Q150 175 91 155Z" fill="#424a39"/>`}
  return `<svg viewBox="0 0 300 280" role="img" aria-label="Illustration of ${type} style">${p}${s}</svg>`}
 
-// collection with filter and lightbox
+// collection: loads live stock from the catalogue, falls back to the built-in styles
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLOURS=['#ddc5a1','#e9dfca','#b4b6a0','#d4b1a0','#e5d7b9','#c1c5b1','#e6cbb6','#d2c4a8'];
+let ITEMS=HATS.map(h=>({name:h[0],category:h[1],art:h[2],colour:h[3],description:h[4],photos:[],status:'live'}));
 const CATS=["All","Summer","Winter","Babies & kids","Weddings & races","Scarves & bags"];let cat="All",shown=[];
 const grid=document.getElementById('grid'),chips=document.getElementById('chips');
-function render(){chips.innerHTML=CATS.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
- shown=HATS.map((h,i)=>i).filter(i=>cat==="All"||HATS[i][1]===cat);
- grid.innerHTML=shown.map((i,k)=>{const h=HATS[i];return `<button class="tile" data-k="${k}" aria-label="View ${h[0]} larger"><div class="art" style="background:${h[3]}">${art(h[2],'g'+i)}</div><h3>${h[0]}</h3><div class="cat">${h[1]}</div><p>${h[4]}</p></button>`}).join('')}
+const money=c=>'$'+(c/100).toFixed(c%100?2:0)+' NZD';
+function pic(h,i,size){if(h.photos&&h.photos.length){const ph=h.photos[size==='l'?(h._p||0):0];return `<img src="${esc(size==='l'?ph.large:ph.thumb)}" alt="${esc(ph.alt||h.name)}" loading="lazy" decoding="async">`}return art(h.art||'wide',size+i)}
+function render(){chips.innerHTML=CATS.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
+ shown=ITEMS.map((h,i)=>i).filter(i=>cat==="All"||ITEMS[i].category===cat);
+ grid.innerHTML=shown.length?shown.map((i,k)=>{const h=ITEMS[i];return `<button class="tile" data-k="${k}" aria-label="View ${esc(h.name)} larger"><div class="art${h.photos.length?' ph':''}" style="background:${esc(h.colour||COLOURS[i%8])}">${pic(h,'g'+i,'t')}</div><h3>${esc(h.name)}</h3><div class="cat">${esc(h.category)}${h.status==='sold_out'?' · Sold out':''}${h.price_cents?' · '+money(h.price_cents):''}</div><p>${esc(h.description)}</p></button>`}).join(''):'<p>Nothing in this section right now. Try another, or ask us what\'s coming in.</p>'}
 chips.addEventListener('click',e=>{const c=e.target.dataset.c;if(c){cat=c;render()}});
 const lb=document.getElementById('lb');let cur=0;
-function openLb(k){cur=(k+shown.length)%shown.length;const i=shown[cur],h=HATS[i];
- document.getElementById('lbart').style.background=h[3];document.getElementById('lbart').innerHTML=art(h[2],'l'+i);
- document.getElementById('lbcat').textContent=h[1];document.getElementById('lbt').textContent=h[0];document.getElementById('lbd').textContent=h[4];
- document.getElementById('lbp').textContent='Price and sizes in store. Ask us and we\'ll tell you what\'s on the rack.';
- if(!lb.open){try{lb.showModal()}catch(e){lb.setAttribute('open','')}}}
+function showLb(){const i=shown[cur],h=ITEMS[i],a=document.getElementById('lbart');
+ a.style.background=h.colour||COLOURS[i%8];a.innerHTML=pic(h,'l'+i,'l')+(h.photos.length>1?`<div class="dots">${h.photos.map((p,j)=>`<button data-p="${j}" aria-label="Photo ${j+1}" aria-pressed="${j===(h._p||0)}"></button>`).join('')}</div>`:'');
+ document.getElementById('lbcat').textContent=h.category+(h.status==='sold_out'?' · Sold out':'');document.getElementById('lbt').textContent=h.name;document.getElementById('lbd').textContent=h.description;
+ document.getElementById('lbp').textContent=[h.price_cents?money(h.price_cents):'',h.sizes?'Sizes: '+h.sizes:''].filter(Boolean).join('. ')||'Price and sizes in store. Ask us and we\'ll tell you what\'s on the rack.';}
+function openLb(k){cur=(k+shown.length)%shown.length;ITEMS[shown[cur]]._p=0;showLb();if(!lb.open){try{lb.showModal()}catch(e){lb.setAttribute('open','')}}}
+document.getElementById('lbart').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){ITEMS[shown[cur]]._p=+b.dataset.p;showLb()}});
 grid.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)openLb(+t.dataset.k)});
 document.getElementById('lbx').onclick=()=>lb.close();
 document.getElementById('lbprev').onclick=()=>openLb(cur-1);document.getElementById('lbnext').onclick=()=>openLb(cur+1);
-document.getElementById('lbask').onclick=()=>{document.getElementById('ms').value='Hi, I\'m interested in '+HATS[shown[cur]][0].toLowerCase()+'. ';lb.close()};
+document.getElementById('lbask').onclick=()=>{document.getElementById('ms').value='Hi, I\'m interested in '+ITEMS[shown[cur]].name+'. ';lb.close()};
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')openLb(cur+1);if(e.key==='ArrowLeft')openLb(cur-1)});
 render();
+fetch('/api/hats').then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(Array.isArray(d.hats)&&d.hats.length){ITEMS=d.hats.map(h=>({...h,photos:h.photos||[]}));render();if(ITEMS.every(h=>h.photos.length))document.getElementById('illnote').hidden=true}}).catch(()=>{});
 
 // hat finder
 const WHO=[["adult","An adult"],["kid","A child"],["baby","A baby"]];
