@@ -6,6 +6,12 @@
     "directory": "./public",
     "not_found_handling": "404-page"
   },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "serious-straws", "database_id": "21798fa2-11dd-4b9a-80b2-39f044127127" }
+  ],
+  "r2_buckets": [
+    { "binding": "PHOTOS", "bucket_name": "serious-straws-photos" }
+  ],
   "routes": [
     { "pattern": "seriousstraws.co.nz", "custom_domain": true },
     { "pattern": "www.seriousstraws.co.nz", "custom_domain": true }
