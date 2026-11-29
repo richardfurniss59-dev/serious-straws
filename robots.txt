@@ -1,0 +1,17 @@
+# Search engines and AI answer engines are welcome
+User-agent: *
+Allow: /
+Disallow: /admin
+
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://seriousstraws.co.nz/sitemap.xml
