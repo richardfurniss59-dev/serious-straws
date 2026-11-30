@@ -8,4 +8,5 @@
 - Trade: supplies retailers and businesses around New Zealand; ask in store
 
 ## Pages
-- [Home, hats, hat finder, size guide, FAQ and visiting details](https://seriousstraws.co.nz/)
+- [Home, hats, hat archetypes, size guide, FAQ and visiting details](https://seriousstraws.co.nz/)
+- [Choosing a hat: interactive 10-step hat finder flowchart (mission, weather, persona, material, brim, fit, practicality, feel, real-world tests, result)](https://seriousstraws.co.nz/choosing-a-hat/)
