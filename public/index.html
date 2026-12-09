@@ -195,7 +195,7 @@ footer .brand{font-size:28px;box-shadow:none}
   <div class="mats">
    <div><div class="sw" style="background:repeating-linear-gradient(135deg,#c69c63 0 7px,#e2c28c 7px 10px)"></div><h3><a href="/materials/straw/">Straw</a></h3><p class="small">Light, breathable and classic. Our workhorse for summer sun hats.</p><a class="ss-guide" href="/materials/straw/">Care &amp; choosing guide →</a></div>
    <div><div class="sw" style="background:repeating-linear-gradient(60deg,#a77e4b 0 5px,#d1ad72 5px 8px)"></div><h3><a href="/materials/raffia/">Raffia</a></h3><p class="small">Soft and flexible, so it packs into a bag and springs back.</p><a class="ss-guide" href="/materials/raffia/">Care &amp; choosing guide →</a></div>
-   <div><div class="sw" style="background:repeating-linear-gradient(0deg,#e6d6b6 0 6px,#f6ecd6 6px 10px)"></div><h3>Paper</h3><p class="small">Fine paper braid gives a crisp, smart finish for occasions.</p></div>
+   <div><div class="sw" style="background:repeating-linear-gradient(0deg,#e6d6b6 0 6px,#f6ecd6 6px 10px)"></div><h3><a href="/materials/paper/">Paper</a></h3><p class="small">Fine paper braid gives a crisp, smart finish for occasions.</p><a class="ss-guide" href="/materials/paper/">Care &amp; choosing guide →</a></div>
    <div><div class="sw" style="background:repeating-linear-gradient(120deg,#8b8b61 0 6px,#b9b78a 6px 9px)"></div><h3><a href="/materials/palm/">Palm</a></h3><p class="small">Hard-wearing natural fibre for working days outdoors.</p><a class="ss-guide" href="/materials/palm/">Care &amp; choosing guide →</a></div>
   </div>
  </div>
@@ -322,7 +322,7 @@ function showLb(){const i=shown[cur],h=ITEMS[i],a=document.getElementById('lbart
  a.style.background=h.colour||COLOURS[i%8];a.innerHTML=pic(h,'l'+i,'l')+(h.photos.length>1?`<div class="dots">${h.photos.map((p,j)=>`<button data-p="${j}" aria-label="Photo ${j+1}" aria-pressed="${j===(h._p||0)}"></button>`).join('')}</div>`:'');
  document.getElementById('lbcat').textContent=(h.photos.length?'Shop photograph':'Style illustration · ask in store')+' · '+h.category+(h.status==='sold_out'?' · Sold out':'');document.getElementById('lbt').textContent=h.name;document.getElementById('lbd').textContent=h.description;
  document.getElementById('lbp').textContent=[h.price_cents?money(h.price_cents):'',h.sizes?'Sizes: '+h.sizes:''].filter(Boolean).join('. ')||'Price and sizes in store.';}
-function openLb(k){cur=(k+shown.length)%shown.length;ITEMS[shown[cur]]._p=0;showLb();if(!lb.open){try{lb.showModal()}catch(e){lb.setAttribute('open','')}}}
+function openLb(k){if(!shown.length)return;cur=(k+shown.length)%shown.length;ITEMS[shown[cur]]._p=0;showLb();if(!lb.open){try{lb.showModal()}catch(e){lb.setAttribute('open','')}}}
 document.getElementById('lbart').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){ITEMS[shown[cur]]._p=+b.dataset.p;showLb()}});
 grid.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)openLb(+t.dataset.k)});
 document.getElementById('lbx').onclick=()=>lb.close();
@@ -330,7 +330,7 @@ document.getElementById('lbprev').onclick=()=>openLb(cur-1);document.getElementB
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')openLb(cur+1);if(e.key==='ArrowLeft')openLb(cur-1)});
 render();
-fetch('/api/hats').then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(Array.isArray(d.hats)){ITEMS=d.hats.map(h=>({...h,photos:h.photos||[]}));render();if(ITEMS.every(h=>h.photos.length))document.getElementById('illnote').hidden=true}}).catch(()=>{});
+fetch('/api/hats').then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(Array.isArray(d.hats)){ITEMS=d.hats.map(h=>({...h,photos:h.photos||[]}));render();document.getElementById('illnote').hidden=ITEMS.length>0&&ITEMS.every(h=>h.photos.length)}}).catch(()=>{});
 
 // hat finder
 const WHO=[["adult","An adult"],["kid","A child"],["baby","A baby"]];
