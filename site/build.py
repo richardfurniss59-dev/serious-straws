@@ -26,5 +26,5 @@ ld={"@context":"https://schema.org","@graph":[
 t=open('site/template.html').read()
 t=t.replace('__JSONLD__',json.dumps(ld,ensure_ascii=False).replace('</','<\\/'))
 t=t.replace('__HERO__',open('site/hero.svg').read())
-t=t.replace('__FAQ__',json.dumps([[html.escape(q),html.escape(a)] for q,a in FAQ],ensure_ascii=False))
+t=t.replace('__FAQ_HTML__','\n'.join('<details'+(' open' if i==0 else '')+'><summary>'+html.escape(q)+'</summary><p>'+html.escape(a)+'</p></details>' for i,(q,a) in enumerate(FAQ)))
 open('public/index.html','w').write(t)
