@@ -128,6 +128,27 @@ footer .brand{font-size:28px;box-shadow:none}
 @media(max-width:900px){.hero,.story,.tools .two,.faq,.head2{grid-template-columns:minmax(0,1fr)}.visit .three{grid-template-columns:minmax(0,1fr)}.hero-art{min-height:380px;order:-1}.lb{grid-template-columns:minmax(0,1fr)}.lb .art{min-height:240px}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.tile p{display:none}.tile h3{font-size:19px}nav{width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}#pick{grid-template-columns:84px minmax(0,1fr)}.seal{width:96px;height:96px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile .art{transition:none}}
+
+/* Compact mobile navigation; desktop and no-script navigation remain intact. */
+.ss-menu-toggle{display:none}
+@media(max-width:900px){
+  header.ss-mobile-ready .bar{gap:8px 12px;padding:8px max(4vw,12px)}
+  header.ss-mobile-ready .brand{font-size:clamp(22px,6.5vw,30px);padding:5px 9px}
+  header.ss-mobile-ready .brand small{font-size:9px;letter-spacing:.06em}
+  header.ss-mobile-ready .ss-menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 12px;border:2px solid var(--wood);border-radius:10px;background:var(--card);color:var(--ink);font:800 15px Nunito,system-ui,sans-serif;cursor:pointer;flex-shrink:0}
+  header.ss-mobile-ready .ss-menu-toggle span{font-size:20px;line-height:1}
+  header.ss-mobile-ready nav{display:none;width:100%;flex-basis:100%;overflow:auto;max-height:60vh;max-height:60dvh}
+  header.ss-mobile-ready nav.ss-open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;padding:4px 2px 10px}
+  header.ss-mobile-ready nav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-weight:800;white-space:normal;line-height:1.25}
+  header.ss-mobile-ready nav a[href="#mapua-noticeboard"]{order:-2;background:var(--sea);color:#fff;border-color:var(--sea)}
+  header.ss-mobile-ready nav a[href="#collection"]{order:-3}
+  header.ss-mobile-ready nav a.go{grid-column:1/-1;background:var(--clay);color:var(--card);box-shadow:none}
+}
+@media(max-width:340px){
+  header.ss-mobile-ready .brand small{display:none}
+  header.ss-mobile-ready .ss-menu-toggle{padding:6px 9px}
+}
+
 </style>
 <style>
 .ss-festive{position:relative;overflow:hidden;background:#f7dfac;border-bottom:3px solid #b98a4c;isolation:isolate}.ss-festive[hidden]{display:none}
@@ -148,9 +169,22 @@ footer .brand{font-size:28px;box-shadow:none}
 <header>
  <div class="bar">
   <a class="brand" href="/">Serious Straws<small>Hats made in Māpua since 1988</small></a>
-  <nav aria-label="Main"><a href="#collection">Hats</a><a href="#story">Our story</a><a href="#finder">Size guide</a><a href="#materials">Materials</a><a href="#faq">Questions</a><a href="/wholesale/">Wholesale</a><a href="#visit">Visit</a><a href="#mapua-noticeboard">Community</a><a class="go" href="/choosing-a-hat/">Choosing a hat</a></nav>
+  <button type="button" class="ss-menu-toggle" id="ss-mobile-menu" aria-controls="ss-main-nav" aria-expanded="false"><span aria-hidden="true">☰</span> Menu</button>
+  <nav id="ss-main-nav" aria-label="Main"><a href="#collection">Hats</a><a href="#story">Our story</a><a href="#finder">Size guide</a><a href="#materials">Materials</a><a href="#faq">Questions</a><a href="/wholesale/">Wholesale</a><a href="#visit">Visit</a><a href="#mapua-noticeboard">Community</a><a class="go" href="/choosing-a-hat/">Choosing a hat</a></nav>
  </div>
 </header>
+<script>
+(()=>{const header=document.querySelector('header'),button=document.getElementById('ss-mobile-menu'),nav=document.getElementById('ss-main-nav');if(!header||!button||!nav)return;
+const mobile=matchMedia('(max-width:900px)');
+const setOpen=(open)=>{nav.classList.toggle('ss-open',open);button.setAttribute('aria-expanded',String(open));button.querySelector('span').textContent=open?'×':'☰';};
+button.addEventListener('click',()=>setOpen(button.getAttribute('aria-expanded')!=='true'));
+nav.addEventListener('click',e=>{if(mobile.matches&&e.target.closest('a')){setOpen(false);button.focus({preventScroll:true});}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&button.getAttribute('aria-expanded')==='true'){setOpen(false);button.focus();}});
+document.addEventListener('click',e=>{if(!header.contains(e.target))setOpen(false);});
+if(mobile.addEventListener)mobile.addEventListener('change',()=>setOpen(false));else if(mobile.addListener)mobile.addListener(()=>setOpen(false));
+header.classList.add('ss-mobile-ready');setOpen(false);
+})();
+</script>
 
 <main id="top">
 <section id="ss-festive" class="ss-festive" aria-label="Seasonal greeting" hidden><div class="ss-greeting"><strong>Merry Christmas &amp; Happy New Year!</strong><span>From Māpua, with sunny skies, a little dancing and fabulous hats.</span><button type="button" id="ss-pause" aria-pressed="false">Pause animation</button></div><div class="ss-stage" aria-hidden="true"><svg viewBox="0 0 1200 205" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="ss-scene" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sssky" x2="0" y2="1"><stop stop-color="#f0b979"/><stop offset=".6" stop-color="#f9e1af"/><stop offset="1" stop-color="#f9e8c9"/></linearGradient><pattern id="ssweave" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#e3b86b"/><path d="M0 1h5M1 0v5" stroke="#ac783e" stroke-width=".5" opacity=".65"/></pattern><g id="ssglass"><path d="M-6 -15h12l-1 8q-5 6-10 0z" fill="#fff5dc" fill-opacity=".8" stroke="#805a50" stroke-width="1"/><path d="M-5 -10h10l-1 3q-4 5-8 0z" fill="#a43b48"/><path d="M0 -2v8m-5 0h10" stroke="#805a50" stroke-width="1.4" fill="none"/></g></defs><rect width="1200" height="205" fill="url(#sssky)"/><circle cx="1010" cy="56" r="35" fill="#fff0a7" opacity=".85"/><path d="M0 104Q80 45 160 93T340 90T530 101T710 76T900 100T1200 89V150H0Z" fill="#889c83"/><path d="M0 122Q190 91 330 123T700 117T1200 112V169H0Z" fill="#7fa9a0"/><path d="M0 136Q310 132 480 138T900 132T1200 140M0 148Q220 143 430 149T920 145T1200 151" fill="none" stroke="#c9e0ce" stroke-width="3" opacity=".8"/><path d="M0 169Q330 159 560 169T1200 163V205H0Z" fill="#c7a273"/><path d="M0 182H1200M100 165l-18 40m170-40-10 40m170-40 5 40m170-40 12 40m170-40 23 40m170-40 30 40" stroke="#ac805c" opacity=".5" fill="none"/><path d="M0 12Q300 78 600 12Q900 78 1200 12" fill="none" stroke="#6b5944" stroke-width="2"/><circle class="ss-light" cx="0" cy="12" r="4" fill="#d45a48" style="animation-delay:0s"/><circle class="ss-light" cx="50" cy="22.083333333333332" r="4" fill="#fff2a9" style="animation-delay:0.4s"/><circle class="ss-light" cx="100" cy="30.333333333333336" r="4" fill="#d45a48" style="animation-delay:0.8s"/><circle class="ss-light" cx="150" cy="36.75" r="4" fill="#fff2a9" style="animation-delay:1.2000000000000002s"/><circle class="ss-light" cx="200" cy="41.333333333333336" r="4" fill="#d45a48" style="animation-delay:1.6s"/><circle class="ss-light" cx="250" cy="44.08333333333333" r="4" fill="#fff2a9" style="animation-delay:0s"/><circle class="ss-light" cx="300" cy="45" r="4" fill="#d45a48" style="animation-delay:0.4s"/><circle class="ss-light" cx="350" cy="44.08333333333333" r="4" fill="#fff2a9" style="animation-delay:0.8s"/><circle class="ss-light" cx="400" cy="41.333333333333336" r="4" fill="#d45a48" style="animation-delay:1.2000000000000002s"/><circle class="ss-light" cx="450" cy="36.75" r="4" fill="#fff2a9" style="animation-delay:1.6s"/><circle class="ss-light" cx="500" cy="30.33333333333333" r="4" fill="#d45a48" style="animation-delay:0s"/><circle class="ss-light" cx="550" cy="22.083333333333336" r="4" fill="#fff2a9" style="animation-delay:0.4s"/><circle class="ss-light" cx="600" cy="12" r="4" fill="#d45a48" style="animation-delay:0.8s"/><circle class="ss-light" cx="650" cy="22.083333333333332" r="4" fill="#fff2a9" style="animation-delay:1.2000000000000002s"/><circle class="ss-light" cx="700" cy="30.333333333333336" r="4" fill="#d45a48" style="animation-delay:1.6s"/><circle class="ss-light" cx="750" cy="36.75" r="4" fill="#fff2a9" style="animation-delay:0s"/><circle class="ss-light" cx="800" cy="41.333333333333336" r="4" fill="#d45a48" style="animation-delay:0.4s"/><circle class="ss-light" cx="850" cy="44.08333333333333" r="4" fill="#fff2a9" style="animation-delay:0.8s"/><circle class="ss-light" cx="900" cy="45" r="4" fill="#d45a48" style="animation-delay:1.2000000000000002s"/><circle class="ss-light" cx="950" cy="44.08333333333333" r="4" fill="#fff2a9" style="animation-delay:1.6s"/><circle class="ss-light" cx="1000" cy="41.333333333333336" r="4" fill="#d45a48" style="animation-delay:0s"/><circle class="ss-light" cx="1050" cy="36.75" r="4" fill="#fff2a9" style="animation-delay:0.4s"/><circle class="ss-light" cx="1100" cy="30.33333333333333" r="4" fill="#d45a48" style="animation-delay:0.8s"/><circle class="ss-light" cx="1150" cy="22.083333333333336" r="4" fill="#fff2a9" style="animation-delay:1.2000000000000002s"/><circle class="ss-light" cx="1200" cy="12" r="4" fill="#d45a48" style="animation-delay:1.6s"/></svg><div class="ss-dancer" aria-hidden="true"><svg viewBox="0 0 150 190" xmlns="http://www.w3.org/2000/svg"><defs>
