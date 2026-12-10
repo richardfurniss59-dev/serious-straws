@@ -148,7 +148,7 @@ footer .brand{font-size:28px;box-shadow:none}
 <header>
  <div class="bar">
   <a class="brand" href="/">Serious Straws<small>Hats made in Māpua since 1988</small></a>
-  <nav aria-label="Main"><a href="#collection">Hats</a><a href="#story">Our story</a><a href="#finder">Size guide</a><a href="#materials">Materials</a><a href="#faq">Questions</a><a href="/wholesale/">Wholesale</a><a href="#visit">Visit</a><a class="go" href="/choosing-a-hat/">Choosing a hat</a></nav>
+  <nav aria-label="Main"><a href="#collection">Hats</a><a href="#story">Our story</a><a href="#finder">Size guide</a><a href="#materials">Materials</a><a href="#faq">Questions</a><a href="/wholesale/">Wholesale</a><a href="#visit">Visit</a><a href="#mapua-noticeboard">Community</a><a class="go" href="/choosing-a-hat/">Choosing a hat</a></nav>
  </div>
 </header>
 
@@ -385,6 +385,25 @@ footer .brand{font-size:28px;box-shadow:none}
  </div>
 </section>
 
+<section id="mapua-noticeboard" aria-label="Māpua community noticeboard" style="max-width:1100px;margin:2rem auto;padding:0 1rem;scroll-margin-top:90px">
+<details id="mapua-board" style="background:#fff8e9;border:1px solid #d6c3a5;border-radius:16px;padding:1.1rem 1.3rem;color:#342a23">
+<summary style="cursor:pointer;font-size:1.25rem;font-weight:800;color:#793329">🌿 What's on in Māpua? — Community noticeboard</summary>
+<p>Good things happening just around the corner. Markets, music, art, community news and little reasons to pop down to the village.</p>
+<label for="mapua-category" style="font-weight:700">Show: </label><select id="mapua-category" style="font:inherit;max-width:100%;padding:.45rem;border:1px solid #bba98b;border-radius:8px;background:white"><option value="all">Everything</option><option>Markets</option><option>Music</option><option>Arts &amp; workshops</option><option>Community</option><option>Local news</option><option>Family &amp; outdoors</option></select>
+<p id="mapua-status" role="status" style="font-size:.9rem;margin:.8rem 0">Open the noticeboard to see the latest listings.</p>
+<div id="mapua-items" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.8rem"></div>
+<h3 style="font-size:1.05rem;margin:1.2rem 0 .5rem">Around our village</h3>
+<ul style="padding-left:1.2rem;line-height:1.7">
+<li><a href="https://www.coastalnews.online/">Māpua &amp; Ruby Bay Coastal News</a> — local stories and community notices</li>
+<li><a href="https://mapuahall.mystrikingly.com/hall-events">Māpua Community Hall</a> — events and activities</li>
+<li><a href="https://www.mapuawharf.co.nz/">Māpua Wharf</a> — waterfront happenings</li>
+<li><a href="https://www.nelsontasman.nz/explore/events/">Nelson Tasman events guide</a> — more things to do</li>
+<li><a href="https://www.tasman.govt.nz/my-community/community-support/community-boards-and-advisory-groups/community-associations">Tasman District Council</a> — community information</li>
+</ul><p style="font-size:.85rem">Independent local listings, not organised by Serious Straws. Please check the original source for changes, cancellations and availability.</p>
+</details></section>
+<script>
+(()=>{const board=document.getElementById('mapua-board'),filter=document.getElementById('mapua-category'),list=document.getElementById('mapua-items'),status=document.getElementById('mapua-status');let data=null,loading=false;const categories=['Markets','Music','Arts & workshops','Community','Local news','Family & outdoors'];function nzDay(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Pacific/Auckland',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const v=k=>p.find(x=>x.type===k).value;return v('year')+'-'+v('month')+'-'+v('day')}function dateOK(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)}function el(tag,t){const n=document.createElement(tag);n.textContent=t;return n}function render(){if(!data)return;list.replaceChildren();const today=nzDay();const rows=data.items.filter(x=>x&&categories.includes(x.category)&&dateOK(x.start)&&dateOK(x.end)&&x.end>=today&&x.start<=x.end&&(filter.value==='all'||x.category===filter.value)).sort((a,b)=>a.start.localeCompare(b.start));for(const x of rows){let u;try{u=new URL(x.url);if(u.protocol!=='https:')continue}catch{continue}const card=document.createElement('article');card.style.cssText='padding:.85rem;border:1px solid #dccdb8;background:#fffdf8;border-radius:10px;min-width:0;overflow-wrap:anywhere';const category=el('small',x.category);category.style.color='#793329';const title=el('h3',String(x.title||''));title.style.cssText='font:inherit;font-weight:800;margin:.3rem 0';const date=el('p',String(x.when||''));date.style.cssText='font-weight:700;margin:.35rem 0';const where=el('p',String(x.where||''));where.style.margin='.35rem 0';const summary=el('p',String(x.summary||''));summary.style.margin='.35rem 0';const a=el('a','Source & details →');a.href=u.href;a.rel='noopener noreferrer';card.append(category,title,date,where,summary,a);list.append(card)}status.textContent=(list.children.length?'Listings checked '+data.updated+'.':'No current listings in this category. Check the local sources below.')+(dateOK(data.updated)&&Date.parse(today)-Date.parse(data.updated)>8*86400000?' Last update is more than a week old.':'')}async function load(){if(loading)return;loading=true;try{const res=await fetch('/mapua-noticeboard.json',{cache:'no-cache'});if(!res.ok)throw Error('unavailable');const d=await res.json();if(!Array.isArray(d.items)||!dateOK(d.updated))throw Error('invalid data');data=d;render()}catch{status.textContent='The latest listings are unavailable. Please use the local sources below.'}finally{loading=false}}board.addEventListener('toggle',()=>{if(board.open)load()});filter.addEventListener('change',render);function jump(){if(location.hash==='#mapua-noticeboard'){board.open=true;load()}}window.addEventListener('hashchange',jump);document.querySelectorAll('a[href="#mapua-noticeboard"]').forEach(a=>a.addEventListener('click',()=>{board.open=true;load()}));jump()})();
+</script>
 <section id="visit" class="visit sec">
  <div class="wrap three">
   <div>
