@@ -1,16 +1,6 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "items": [
-    {
-      "category": "Markets",
-      "title": "Māpua Wharf Christmas Market",
-      "start": "2026-12-11",
-      "end": "2026-12-11",
-      "when": "Fri 11 Dec · 4–7pm",
-      "where": "Māpua Wharf",
-      "summary": "Local makers, festive singing and food.",
-      "url": "https://www.topsouthnow.co.nz/whats-on/2544"
-    },
     {
       "category": "Arts & workshops",
       "title": "Collage workshop",
@@ -20,6 +10,16 @@
       "where": "Rabbit Island Coffee Co., Māpua Wharf",
       "summary": "Create a collage or Christmas card; check ticket availability.",
       "url": "https://rabbitislandcoffee.co.nz/pages/collage-workshop"
+    },
+    {
+      "category": "Music",
+      "title": "Simon Lusby live",
+      "start": "2026-12-12",
+      "end": "2026-12-12",
+      "when": "Sat 12 Dec · 6–8pm",
+      "where": "Rimu Wine Bar, Māpua Wharf",
+      "summary": "Live music with free entry according to the event listing.",
+      "url": "https://musiac.live/events/nz/mapua"
     },
     {
       "category": "Music",
