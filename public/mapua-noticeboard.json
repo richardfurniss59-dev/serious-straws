@@ -1,25 +1,25 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "items": [
     {
-      "category": "Arts & workshops",
-      "title": "Collage workshop",
-      "start": "2026-12-12",
-      "end": "2026-12-12",
-      "when": "Sat 12 Dec · 4–6pm",
-      "where": "Rabbit Island Coffee Co., Māpua Wharf",
-      "summary": "Create a collage or Christmas card; check ticket availability.",
-      "url": "https://rabbitislandcoffee.co.nz/pages/collage-workshop"
+      "category": "Music",
+      "title": "Imperfect Circles",
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "when": "18 Dec · check venue for time",
+      "where": "Golden Bear Brewing Company, Māpua",
+      "summary": "Live music listed in the regional events calendar; confirm details with the venue.",
+      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=23"
     },
     {
       "category": "Music",
-      "title": "Simon Lusby live",
-      "start": "2026-12-12",
-      "end": "2026-12-12",
-      "when": "Sat 12 Dec · 6–8pm",
-      "where": "Rimu Wine Bar, Māpua Wharf",
-      "summary": "Live music with free entry according to the event listing.",
-      "url": "https://musiac.live/events/nz/mapua"
+      "title": "Paul Madsen’s Super Star Show",
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "when": "Fri 18 Dec · show 8pm",
+      "where": "The Playhouse Café & Theatre, Westdale Road",
+      "summary": "Tribute music show; dinner available from 6pm. Check bookings.",
+      "url": "https://playhousecafe.co.nz/"
     },
     {
       "category": "Music",
@@ -32,6 +32,56 @@
       "url": "https://musiac.live/e/baz"
     },
     {
+      "category": "Music",
+      "title": "1970s Disco Party",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "when": "Sat 19 Dec · dancing 8pm",
+      "where": "The Playhouse Café & Theatre, Westdale Road",
+      "summary": "Seventies dance music; dinner from 6pm. Check bookings.",
+      "url": "https://playhousecafe.co.nz/"
+    },
+    {
+      "category": "Music",
+      "title": "Oakley Grenell",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "when": "20 Dec · check venue for time",
+      "where": "Golden Bear Brewing Company, Māpua",
+      "summary": "Live music listed in the regional events calendar; confirm details with the venue.",
+      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=23"
+    },
+    {
+      "category": "Music",
+      "title": "Jazz Embassy",
+      "start": "2026-12-27",
+      "end": "2026-12-27",
+      "when": "27 Dec · check venue for time",
+      "where": "Golden Bear Brewing Company, Māpua",
+      "summary": "Live music listed in the regional events calendar; confirm details with the venue.",
+      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=23"
+    },
+    {
+      "category": "Music",
+      "title": "Runaway",
+      "start": "2026-12-28",
+      "end": "2026-12-28",
+      "when": "28 Dec · check venue for time",
+      "where": "Golden Bear Brewing Company, Māpua",
+      "summary": "Live music listed in the regional events calendar; confirm details with the venue.",
+      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=23"
+    },
+    {
+      "category": "Music",
+      "title": "The Regulars",
+      "start": "2026-12-29",
+      "end": "2026-12-29",
+      "when": "29 Dec · check venue for time",
+      "where": "Golden Bear Brewing Company, Māpua",
+      "summary": "Live music listed in the regional events calendar; confirm details with the venue.",
+      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=23"
+    },
+    {
       "category": "Arts & workshops",
       "title": "Māpua Art Group Annual Exhibition",
       "start": "2026-12-30",
@@ -40,6 +90,16 @@
       "where": "Māpua Community Hall",
       "summary": "A showcase of work by local artists. See the source for all sessions.",
       "url": "https://www.nelsontasman.nz/events/mapua-art-group-annual-exhibition/"
+    },
+    {
+      "category": "Music",
+      "title": "One Vibe",
+      "start": "2026-12-30",
+      "end": "2026-12-30",
+      "when": "30 Dec · check venue for time",
+      "where": "Golden Bear Brewing Company, Māpua",
+      "summary": "Live music listed in the regional events calendar; confirm details with the venue.",
+      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=23"
     }
   ]
 }
