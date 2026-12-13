@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "items": [
     {
       "category": "Music",
@@ -52,6 +52,16 @@
       "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=23"
     },
     {
+      "category": "Markets",
+      "title": "Māpua Wharf Sunday Market",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "when": "Sun 20 Dec · 10am–2pm",
+      "where": "Māpua Wharf",
+      "summary": "Browse the seasonal Sunday market; check with organisers for any holiday changes.",
+      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=3"
+    },
+    {
       "category": "Music",
       "title": "Jazz Embassy",
       "start": "2026-12-27",
@@ -82,6 +92,16 @@
       "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=23"
     },
     {
+      "category": "Music",
+      "title": "ABBA Disco Party",
+      "start": "2026-12-29",
+      "end": "2026-12-29",
+      "when": "Tue 29 Dec · check venue for time",
+      "where": "The Playhouse Café & Theatre, Tasman",
+      "summary": "ABBA-themed dance party listed in the regional events calendar; confirm details with the venue.",
+      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=23"
+    },
+    {
       "category": "Arts & workshops",
       "title": "Māpua Art Group Annual Exhibition",
       "start": "2026-12-30",
@@ -99,6 +119,16 @@
       "when": "30 Dec · check venue for time",
       "where": "Golden Bear Brewing Company, Māpua",
       "summary": "Live music listed in the regional events calendar; confirm details with the venue.",
+      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=23"
+    },
+    {
+      "category": "Community",
+      "title": "The Great 2026 Quiz Night",
+      "start": "2026-12-30",
+      "end": "2026-12-30",
+      "when": "Wed 30 Dec · check venue for time",
+      "where": "The Playhouse Café & Theatre, Tasman",
+      "summary": "End-of-year quiz night; contact the venue for booking details.",
       "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=23"
     }
   ]
