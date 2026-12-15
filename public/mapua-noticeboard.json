@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-16",
   "items": [
     {
       "category": "Music",
@@ -66,10 +66,10 @@
       "title": "Jazz Embassy",
       "start": "2026-12-27",
       "end": "2026-12-27",
-      "when": "27 Dec · check venue for time",
+      "when": "Sun 27 Dec · 4–7pm",
       "where": "Golden Bear Brewing Company, Māpua",
-      "summary": "Live music listed in the regional events calendar; confirm details with the venue.",
-      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=23"
+      "summary": "Jazz standards, instrumental pieces and vocals from a local combo.",
+      "url": "https://nelsonjazzclub.com/gig-guide"
     },
     {
       "category": "Music",
@@ -126,10 +126,30 @@
       "title": "The Great 2026 Quiz Night",
       "start": "2026-12-30",
       "end": "2026-12-30",
-      "when": "Wed 30 Dec · check venue for time",
+      "when": "Wed 30 Dec · 7:30–10:30pm",
       "where": "The Playhouse Café & Theatre, Tasman",
       "summary": "End-of-year quiz night; contact the venue for booking details.",
-      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=23"
+      "url": "https://musiac.live/theplayhousecafe"
+    },
+    {
+      "category": "Music",
+      "title": "The Sauce — New Year's Eve",
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "when": "Thu 31 Dec · check venue for time",
+      "where": "Golden Bear Brewing Company, Māpua",
+      "summary": "New Year's Eve live music listed in the regional calendar; confirm details with the venue.",
+      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=24"
+    },
+    {
+      "category": "Music",
+      "title": "90s New Year's Eve Party",
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "when": "Thu 31 Dec · 8–11pm",
+      "where": "The Playhouse Café & Theatre, Westdale Road",
+      "summary": "A nineties-themed dance party with DJ Stiffler; check booking details.",
+      "url": "https://musiac.live/theplayhousecafe"
     }
   ]
 }
