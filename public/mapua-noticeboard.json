@@ -1,26 +1,6 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "items": [
-    {
-      "category": "Music",
-      "title": "Imperfect Circles",
-      "start": "2026-12-18",
-      "end": "2026-12-18",
-      "when": "Fri 18 Dec · 6pm (check venue)",
-      "where": "Golden Bear Brewing Company, Māpua",
-      "summary": "Live music; start time listed in the local events guide. Confirm with the venue.",
-      "url": "https://townwild.com/richmond-nz/venue/mapua-community-hall"
-    },
-    {
-      "category": "Music",
-      "title": "Paul Madsen’s Super Star Show",
-      "start": "2026-12-18",
-      "end": "2026-12-18",
-      "when": "Fri 18 Dec · show 8pm",
-      "where": "The Playhouse Café & Theatre, Westdale Road",
-      "summary": "Tribute music show; dinner available from 6pm. Check bookings.",
-      "url": "https://playhousecafe.co.nz/"
-    },
     {
       "category": "Music",
       "title": "Baz live",
@@ -62,6 +42,16 @@
       "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=3"
     },
     {
+      "category": "Family & outdoors",
+      "title": "Christmas in the Orchard",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "when": "Sun 20 Dec · noon–6:30pm",
+      "where": "Peckham’s Orchard, Upper Moutere",
+      "summary": "Family-friendly outdoor open day with a food truck and live music from 2–5pm. Dress for the weather.",
+      "url": "https://www.nelsontasman.nz/events/christmas-in-the-orchard-peckhams-cider-open-day/"
+    },
+    {
       "category": "Music",
       "title": "Jazz Embassy",
       "start": "2026-12-27",
@@ -70,6 +60,16 @@
       "where": "Golden Bear Brewing Company, Māpua",
       "summary": "Jazz standards, instrumental pieces and vocals from a local combo.",
       "url": "https://nelsonjazzclub.com/gig-guide"
+    },
+    {
+      "category": "Markets",
+      "title": "Māpua Wharf Sunday Market",
+      "start": "2026-12-27",
+      "end": "2026-12-27",
+      "when": "Sun 27 Dec · 10am–2pm",
+      "where": "Māpua Wharf",
+      "summary": "Seasonal artisan stalls, food and music. Confirm holiday arrangements with organisers.",
+      "url": "https://happeningnext.com/event/mapua-wharf-sunday-market-eid3a0edcx69v"
     },
     {
       "category": "Music",
