@@ -1,35 +1,15 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "items": [
-    {
-      "category": "Music",
-      "title": "Baz live",
-      "start": "2026-12-19",
-      "end": "2026-12-19",
-      "when": "Sat 19 Dec · 6–8pm",
-      "where": "Rimu Wine Bar, Māpua Wharf",
-      "summary": "Acoustic live music; free entry according to the listing.",
-      "url": "https://musiac.live/e/baz"
-    },
-    {
-      "category": "Music",
-      "title": "1970s Disco Party",
-      "start": "2026-12-19",
-      "end": "2026-12-19",
-      "when": "Sat 19 Dec · dancing 8pm",
-      "where": "The Playhouse Café & Theatre, Westdale Road",
-      "summary": "Seventies dance music; dinner from 6pm. Check bookings.",
-      "url": "https://playhousecafe.co.nz/"
-    },
     {
       "category": "Music",
       "title": "Oakley Grenell",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "when": "Sun 20 Dec · 3pm (check venue)",
+      "when": "Sun 20 Dec · 3–6pm",
       "where": "Golden Bear Brewing Company, Māpua",
-      "summary": "Live music; start time listed in the local events guide. Confirm with the venue.",
-      "url": "https://townwild.com/richmond-nz/venue/mapua-community-hall"
+      "summary": "Live guitar-led music drawing on jazz, reggae and other styles.",
+      "url": "https://www.nelsontasman.nz/events/oakley-grenell-2/"
     },
     {
       "category": "Markets",
@@ -50,6 +30,26 @@
       "where": "Peckham’s Orchard, Upper Moutere",
       "summary": "Family-friendly outdoor open day with a food truck and live music from 2–5pm. Dress for the weather.",
       "url": "https://www.nelsontasman.nz/events/christmas-in-the-orchard-peckhams-cider-open-day/"
+    },
+    {
+      "category": "Community",
+      "title": "Christmas Day Buffet",
+      "start": "2026-12-25",
+      "end": "2026-12-25",
+      "when": "Fri 25 Dec · 11am or 3pm",
+      "where": "The Playhouse Café & Theatre, Westdale Road",
+      "summary": "Two-course Christmas meal with two sittings; advance booking essential.",
+      "url": "https://playhousecafe.co.nz/"
+    },
+    {
+      "category": "Music",
+      "title": "Charlie B",
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "when": "Sat 26 Dec · 4pm",
+      "where": "Golden Bear Brewing Company, Māpua",
+      "summary": "Boxing Day live music; check venue for details.",
+      "url": "https://gigity.nz/gig/~ZWYtLzIwMjYvY2hhcmxpZS1iMy9uZWxzb24tdGFzbWFuOjIwMjYtMTItMjZUMTY6MDA6MDArMTM6MDA"
     },
     {
       "category": "Music",
@@ -76,20 +76,20 @@
       "title": "Runaway",
       "start": "2026-12-28",
       "end": "2026-12-28",
-      "when": "28 Dec · check venue for time",
+      "when": "Mon 28 Dec · 4–7pm",
       "where": "Golden Bear Brewing Company, Māpua",
-      "summary": "Live music listed in the regional events calendar; confirm details with the venue.",
-      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=23"
+      "summary": "An alternative-pop duo combining rock and electronic sounds.",
+      "url": "https://www.nelsontasman.nz/events/runaway-3/"
     },
     {
       "category": "Music",
       "title": "The Regulars",
       "start": "2026-12-29",
       "end": "2026-12-29",
-      "when": "29 Dec · check venue for time",
+      "when": "Tue 29 Dec · 4–7pm",
       "where": "Golden Bear Brewing Company, Māpua",
-      "summary": "Live music listed in the regional events calendar; confirm details with the venue.",
-      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=23"
+      "summary": "Motueka-area musicians playing familiar songs across several decades.",
+      "url": "https://www.nelsontasman.nz/events/the-regulars-2/"
     },
     {
       "category": "Music",
@@ -136,20 +136,20 @@
       "title": "The Sauce — New Year's Eve",
       "start": "2026-12-31",
       "end": "2026-12-31",
-      "when": "Thu 31 Dec · check venue for time",
+      "when": "Thu 31 Dec · 8pm",
       "where": "Golden Bear Brewing Company, Māpua",
-      "summary": "New Year's Eve live music listed in the regional calendar; confirm details with the venue.",
-      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=24"
+      "summary": "New Year's Eve rock gig; check venue for entry details.",
+      "url": "https://gigity.nz/gig/~ZWYtLzIwMjYvdGhlLXNhdWNlMi90YXNtYW4tYmF5OjIwMjYtMTItMzFUMjA6MDA6MDArMTM6MDA"
     },
     {
       "category": "Music",
       "title": "90s New Year's Eve Party",
       "start": "2026-12-31",
       "end": "2026-12-31",
-      "when": "Thu 31 Dec · 8–11pm",
+      "when": "Thu 31 Dec · music around 8pm",
       "where": "The Playhouse Café & Theatre, Westdale Road",
       "summary": "A nineties-themed dance party with DJ Stiffler; check booking details.",
-      "url": "https://musiac.live/theplayhousecafe"
+      "url": "https://happeningnext.com/event/90s-new-years-eve-party-at-the-playhouse-eid3a0e7uowuq"
     }
   ]
 }
