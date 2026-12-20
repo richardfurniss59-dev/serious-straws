@@ -1,36 +1,6 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "items": [
-    {
-      "category": "Music",
-      "title": "Oakley Grenell",
-      "start": "2026-12-20",
-      "end": "2026-12-20",
-      "when": "Sun 20 Dec · 3–6pm",
-      "where": "Golden Bear Brewing Company, Māpua",
-      "summary": "Live guitar-led music drawing on jazz, reggae and other styles.",
-      "url": "https://www.nelsontasman.nz/events/oakley-grenell-2/"
-    },
-    {
-      "category": "Markets",
-      "title": "Māpua Wharf Sunday Market",
-      "start": "2026-12-20",
-      "end": "2026-12-20",
-      "when": "Sun 20 Dec · 10am–2pm",
-      "where": "Māpua Wharf",
-      "summary": "Browse the seasonal Sunday market; check with organisers for any holiday changes.",
-      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=3"
-    },
-    {
-      "category": "Family & outdoors",
-      "title": "Christmas in the Orchard",
-      "start": "2026-12-20",
-      "end": "2026-12-20",
-      "when": "Sun 20 Dec · noon–6:30pm",
-      "where": "Peckham’s Orchard, Upper Moutere",
-      "summary": "Family-friendly outdoor open day with a food truck and live music from 2–5pm. Dress for the weather.",
-      "url": "https://www.nelsontasman.nz/events/christmas-in-the-orchard-peckhams-cider-open-day/"
-    },
     {
       "category": "Community",
       "title": "Christmas Day Buffet",
@@ -105,8 +75,8 @@
       "category": "Arts & workshops",
       "title": "Māpua Art Group Annual Exhibition",
       "start": "2026-12-30",
-      "end": "2027-01-04",
-      "when": "30 Dec–4 Jan · 10am–5pm (listed sessions)",
+      "end": "2027-01-05",
+      "when": "30 Dec–5 Jan · check source for daily hours",
       "where": "Māpua Community Hall",
       "summary": "A showcase of work by local artists. See the source for all sessions.",
       "url": "https://www.nelsontasman.nz/events/mapua-art-group-annual-exhibition/"
@@ -135,11 +105,11 @@
       "category": "Music",
       "title": "The Sauce — New Year's Eve",
       "start": "2026-12-31",
-      "end": "2026-12-31",
-      "when": "Thu 31 Dec · 8pm",
+      "end": "2027-01-01",
+      "when": "Thu 31 Dec · 8pm–12:05am",
       "where": "Golden Bear Brewing Company, Māpua",
       "summary": "New Year's Eve rock gig; check venue for entry details.",
-      "url": "https://gigity.nz/gig/~ZWYtLzIwMjYvdGhlLXNhdWNlMi90YXNtYW4tYmF5OjIwMjYtMTItMzFUMjA6MDA6MDArMTM6MDA"
+      "url": "https://stayhappening.com/e/new-years-eve-at-the-bear-E2IT07HHW1L"
     },
     {
       "category": "Music",
@@ -150,6 +120,36 @@
       "where": "The Playhouse Café & Theatre, Westdale Road",
       "summary": "A nineties-themed dance party with DJ Stiffler; check booking details.",
       "url": "https://happeningnext.com/event/90s-new-years-eve-party-at-the-playhouse-eid3a0e7uowuq"
+    },
+    {
+      "category": "Music",
+      "title": "Moondog Blues",
+      "start": "2027-01-02",
+      "end": "2027-01-02",
+      "when": "Sat 2 Jan · check venue for time",
+      "where": "Golden Bear Brewing Company, Māpua",
+      "summary": "Live music on the summer programme; confirm details with the venue.",
+      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=24"
+    },
+    {
+      "category": "Music",
+      "title": "Brazilian Social Club",
+      "start": "2027-01-03",
+      "end": "2027-01-03",
+      "when": "Sun 3 Jan · check venue for time",
+      "where": "Golden Bear Brewing Company, Māpua",
+      "summary": "Live music on the regional summer events calendar.",
+      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=24"
+    },
+    {
+      "category": "Music",
+      "title": "Riwaka High Rollers",
+      "start": "2027-01-10",
+      "end": "2027-01-10",
+      "when": "Sun 10 Jan · 4–7pm",
+      "where": "Golden Bear Brewing Company, Māpua",
+      "summary": "Free festival finale featuring soul, reggae and other styles.",
+      "url": "https://nelsonjazzclub.com/gig-guide/craig-golden-bear-2026-7fhch"
     }
   ]
 }
