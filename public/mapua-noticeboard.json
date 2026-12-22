@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-23",
   "items": [
     {
       "category": "Community",
@@ -75,8 +75,8 @@
       "category": "Arts & workshops",
       "title": "Māpua Art Group Annual Exhibition",
       "start": "2026-12-30",
-      "end": "2027-01-05",
-      "when": "30 Dec–5 Jan · check source for daily hours",
+      "end": "2027-01-04",
+      "when": "30 Dec–4 Jan · 10am–5pm daily",
       "where": "Māpua Community Hall",
       "summary": "A showcase of work by local artists. See the source for all sessions.",
       "url": "https://www.nelsontasman.nz/events/mapua-art-group-annual-exhibition/"
@@ -86,10 +86,10 @@
       "title": "One Vibe",
       "start": "2026-12-30",
       "end": "2026-12-30",
-      "when": "30 Dec · check venue for time",
+      "when": "Wed 30 Dec · 4pm",
       "where": "Golden Bear Brewing Company, Māpua",
       "summary": "Live music listed in the regional events calendar; confirm details with the venue.",
-      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=23"
+      "url": "https://gigity.nz/gig/~ZWYtLzIwMjYvamF6ei1lbWJhc3N5L3Rhc21hbi1iYXk6MjAyNi0xMi0yN1QxNjowMDowMCsxMzowMA"
     },
     {
       "category": "Community",
@@ -106,10 +106,10 @@
       "title": "The Sauce — New Year's Eve",
       "start": "2026-12-31",
       "end": "2027-01-01",
-      "when": "Thu 31 Dec · 8pm–12:05am",
+      "when": "Thu 31 Dec · from 8pm; check finish time",
       "where": "Golden Bear Brewing Company, Māpua",
-      "summary": "New Year's Eve rock gig; check venue for entry details.",
-      "url": "https://stayhappening.com/e/new-years-eve-at-the-bear-E2IT07HHW1L"
+      "summary": "Rock covers for New Year's Eve. Published finish times differ; confirm with the venue.",
+      "url": "https://www.nelsontasman.nz/events/the-sauce-4/"
     },
     {
       "category": "Music",
@@ -136,10 +136,10 @@
       "title": "Brazilian Social Club",
       "start": "2027-01-03",
       "end": "2027-01-03",
-      "when": "Sun 3 Jan · check venue for time",
+      "when": "Sun 3 Jan · 4pm",
       "where": "Golden Bear Brewing Company, Māpua",
       "summary": "Live music on the regional summer events calendar.",
-      "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=24"
+      "url": "https://gigity.nz/gig/~ZWYtLzIwMjYvamF6ei1lbWJhc3N5L3Rhc21hbi1iYXk6MjAyNi0xMi0yN1QxNjowMDowMCsxMzowMA"
     },
     {
       "category": "Music",
