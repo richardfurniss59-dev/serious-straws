@@ -1,16 +1,6 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "items": [
-    {
-      "category": "Community",
-      "title": "Christmas Day Buffet",
-      "start": "2026-12-25",
-      "end": "2026-12-25",
-      "when": "Fri 25 Dec · 11am or 3pm",
-      "where": "The Playhouse Café & Theatre, Westdale Road",
-      "summary": "Two-course Christmas meal with two sittings; advance booking essential.",
-      "url": "https://playhousecafe.co.nz/"
-    },
     {
       "category": "Music",
       "title": "Charlie B",
@@ -130,6 +120,16 @@
       "where": "Golden Bear Brewing Company, Māpua",
       "summary": "Live music on the summer programme; confirm details with the venue.",
       "url": "https://tasmandc-publicdocs.azurewebsites.net/api/doc/C8F82D29/37667#page=24"
+    },
+    {
+      "category": "Community",
+      "title": "New Year rubbish and recycling collection change",
+      "start": "2027-01-02",
+      "end": "2027-01-02",
+      "when": "Sat 2 Jan · bins out by 7am",
+      "where": "Tasman District — affected Friday collection routes",
+      "summary": "Council advises that collections normally due on New Year's Day move to Saturday. Check your address against the council collection calendar.",
+      "url": "https://www.tasman.govt.nz/my-council/about-us/media-centre/news-and-notices/holiday-hours-and-services"
     },
     {
       "category": "Music",
