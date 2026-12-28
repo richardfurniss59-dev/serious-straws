@@ -1,6 +1,16 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "items": [
+    {
+      "category": "Arts & workshops",
+      "title": "Barry Robertson exhibition",
+      "start": "2026-11-21",
+      "end": "2027-01-02",
+      "when": "21 Nov–2 Jan · check library holiday hours",
+      "where": "Māpua Community Library",
+      "summary": "An exhibition of imaginative paintings inspired by personal experiences, people and places.",
+      "url": "https://mapuacommunitylibrary.com/more/"
+    },
     {
       "category": "Community",
       "title": "Council holiday service closures",
@@ -10,16 +20,6 @@
       "where": "Tasman District Council service centres",
       "summary": "Council service centres are closed over the holiday period. Urgent council issues can still be reported through the council's usual contact channels.",
       "url": "https://www.tasman.govt.nz/my-council/about-us/media-centre/news-and-notices/holiday-hours-and-services"
-    },
-    {
-      "category": "Music",
-      "title": "Runaway",
-      "start": "2026-12-28",
-      "end": "2026-12-28",
-      "when": "Mon 28 Dec · 4–7pm",
-      "where": "Golden Bear Brewing Company, Māpua",
-      "summary": "An alternative-pop duo combining rock and electronic sounds.",
-      "url": "https://www.nelsontasman.nz/events/runaway-3/"
     },
     {
       "category": "Music",
@@ -110,6 +110,26 @@
       "where": "Golden Bear Brewing Company, Māpua",
       "summary": "Brazilian music performed by a Nelson-based group; free admission.",
       "url": "https://nelsonjazzclub.com/gig-guide/brazilian-social-club-golden-bear"
+    },
+    {
+      "category": "Markets",
+      "title": "Māpua Wharf Sunday Market",
+      "start": "2027-01-03",
+      "end": "2027-01-03",
+      "when": "Sun 3 Jan · 10am–2pm",
+      "where": "Māpua Wharf, 14 Aranui Road",
+      "summary": "The advertised summer Sunday market brings together artisan stalls, food trucks and music. Check the organiser for holiday changes.",
+      "url": "https://happeningnext.com/event/mapua-wharf-sunday-market-eid3a0edcx69v"
+    },
+    {
+      "category": "Music",
+      "title": "Zambuko Marimba",
+      "start": "2027-01-08",
+      "end": "2027-01-08",
+      "when": "Fri 8 Jan · music from 7pm",
+      "where": "The Playhouse Café & Theatre, Westdale Road",
+      "summary": "Family-friendly marimba music and dancing, with koha entry and dinner available from 6pm.",
+      "url": "https://happeningnext.com/event/zambuko-marimba-live-at-the-playhouse-eid3a0egveeu1"
     },
     {
       "category": "Music",
