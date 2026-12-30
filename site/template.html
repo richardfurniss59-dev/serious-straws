@@ -275,6 +275,50 @@ nav a.nav-play:hover{background:#FAD5A5;transform:translateY(-1px);color:#5F200F
   background:linear-gradient(135deg,var(--honey),var(--coral));flex-shrink:0;
 }
 
+/* SECTION — Gerald's Clever Seagull Hat Guide Showcase */
+.seagull-sec{
+  background:
+    radial-gradient(50% 60% at 88% 18%,rgba(244,182,61,.2) 0%,transparent 70%),
+    linear-gradient(180deg,#FFFBF2 0%,#FFF4E2 100%);
+  border-bottom:1px solid var(--line);
+}
+.seagull-grid{
+  display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  gap:clamp(28px,4.5vw,56px);align-items:center;
+}
+.gerald-card{
+  display:flex;align-items:flex-start;gap:16px;
+  background:#fff;border:1px solid rgba(244,182,61,.45);
+  border-radius:var(--r-md);padding:18px 20px;margin:18px 0 24px;
+  box-shadow:var(--shadow-sm);
+}
+.gerald-svg{flex:none;animation:ss-bob 2.8s ease-in-out infinite}
+@keyframes ss-bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+.gerald-card small{
+  display:block;font:800 11px/1.2 'Plus Jakarta Sans',sans-serif;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--lagoon);margin-bottom:4px;
+}
+.gerald-quote{
+  font-family:'Caveat',cursive;font-weight:700;font-size:25px;line-height:1.15;
+  color:var(--ink);margin:0;
+}
+.gerald-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.poster-frame{
+  display:block;position:relative;text-decoration:none;
+  background:#fff;padding:12px;border-radius:var(--r-lg);
+  border:1px solid rgba(109,84,68,.16);box-shadow:var(--shadow-lg);
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;
+}
+.poster-frame:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 34px 80px rgba(120,68,26,.18)}
+.poster-frame img{display:block;width:100%;height:auto;border-radius:20px}
+.poster-pill{
+  position:absolute;right:24px;bottom:24px;
+  background:rgba(255,251,242,.95);color:var(--terracotta);
+  padding:10px 18px;border-radius:999px;font:700 14.5px 'Plus Jakarta Sans',sans-serif;
+  box-shadow:0 10px 26px rgba(42,29,21,.22);
+}
+@media(max-width:960px){.seagull-grid{grid-template-columns:minmax(0,1fr)}}
+
 /* SECTION 2 — Māpua Living Almanac (Elevated Community Space) */
 .almanac-sec{
   background:linear-gradient(180deg,var(--cream) 0%,#FFF5E4 52%,var(--cream) 100%);
@@ -742,7 +786,7 @@ footer a:hover{text-decoration:underline}
       <a href="#finder">Size &amp; Fit</a>
       <a href="#story">Our Story</a>
       <a href="#visit">Visit</a>
-      <a class="nav-play" href="/choosing-a-hat/">Hat Flowchart</a>
+      <a class="nav-play" href="/choosing-a-hat/">Seagull Hat Guide</a>
     </nav>
   </div>
 </header>
@@ -754,9 +798,13 @@ footer a:hover{text-decoration:underline}
       <div class="hero-copy">
         <div class="kicker">Māpua, Nelson Tasman · Est. 1988</div>
         <h1>Sun on your shoulders.<br><em>Shade</em> on your face.</h1>
-        <p class="hero-lead">A bright, unhurried corner of Māpua where natural straw, soft raffia, silk scarves and seaside village life meet. Wander the hat rack, feel the weaves, and discover what's happening down by the wharf today.</p>
+        <p class="hero-lead">A bright, unhurried corner of Māpua where natural straw, soft raffia, silk scarves and seaside village life meet. Play Gerald's clever Seagull Hat Guide, wander the hat rack, and discover what's happening down by the wharf today.</p>
 
         <div class="compass" aria-label="Ways to explore">
+          <a href="/choosing-a-hat/">
+            <strong>Seagull Hat Guide</strong>
+            <span>Gerald's 10-step hat adventure</span>
+          </a>
           <a href="#mapua-noticeboard">
             <strong>What's on in Māpua</strong>
             <span>Markets, music, art &amp; village life</span>
@@ -764,10 +812,6 @@ footer a:hover{text-decoration:underline}
           <a href="#collection">
             <strong>Wander the hat rack</strong>
             <span>Māpua-made &amp; handpicked styles</span>
-          </a>
-          <a href="#materials">
-            <strong>Feel the fibres</strong>
-            <span>Straw, raffia, paper braid &amp; palm</span>
           </a>
         </div>
 
@@ -806,6 +850,42 @@ footer a:hover{text-decoration:underline}
       </ul>
     </div>
   </div>
+
+  <!-- GERALD'S CLEVER SEAGULL HAT GUIDE SHOWCASE -->
+  <section id="seagull-guide" class="sec seagull-sec" aria-labelledby="seagull-title">
+    <div class="wrap seagull-grid">
+      <div>
+        <div class="kicker">The Clever Seagull Hat Guide</div>
+        <h2 id="seagull-title">Ten steps, one opinionated seagull, zero regrets.</h2>
+        <p class="lede">Meet Gerald — Official Māpua Hat Tester. From your sun-and-breeze reality check to the Wharf Twirl Test and your personalised hat horoscope, let our illustrated 10-step flowchart match your day to its brim.</p>
+
+        <div class="gerald-card">
+          <svg class="gerald-svg" width="84" height="68" viewBox="0 0 86 70" role="img" aria-label="Gerald, the official Māpua seagull hat tester">
+            <ellipse cx="44" cy="44" rx="26" ry="15" fill="#fff" stroke="#2A1D15" stroke-width="2.4"/>
+            <path d="M30 40Q44 22 62 38" fill="#B9C8D0" stroke="#2A1D15" stroke-width="2.4"/>
+            <circle cx="22" cy="30" r="11" fill="#fff" stroke="#2A1D15" stroke-width="2.4"/><circle cx="19" cy="28" r="2.1" fill="#2A1D15"/>
+            <path d="M11 31L1 34L11 35Z" fill="#F4B63D" stroke="#2A1D15" stroke-width="2"/>
+            <path d="M10 21Q22 6 34 21Z" fill="#F2CA74" stroke="#7A4C22" stroke-width="2.4"/><path d="M5 21L39 21" stroke="#7A4C22" stroke-width="3" stroke-linecap="round"/>
+            <path d="M40 58L38 68M50 58L52 68" stroke="#F4B63D" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <small>Gerald · Official Māpua Hat Tester</small>
+            <p class="gerald-quote" id="gerald-home-say">“Ahem. I’m Gerald. I take hats—and hot chips—very seriously. Ready for step one?”</p>
+          </div>
+        </div>
+
+        <div class="gerald-actions">
+          <a class="pill-btn" href="/choosing-a-hat/">Play the Seagull Hat Guide →</a>
+          <button type="button" class="pill-btn soft" id="gerald-wisdom">Ask Gerald for wisdom</button>
+        </div>
+      </div>
+
+      <a class="poster-frame" href="/choosing-a-hat/" aria-label="Open Gerald's interactive 10-step Seagull Hat Guide">
+        <img src="/assets/hat-flowchart.webp" width="1125" height="860" alt="The Serious Straws Super-Enlightened, Over-the-Top Flowchart for Choosing Your Perfect Hat, featuring Gerald the seagull and ten steps" decoding="async">
+        <span class="poster-pill">Play the interactive 10-step guide →</span>
+      </a>
+    </div>
+  </section>
 
   <!-- LIVING MĀPUA ALMANAC: Community Space for Discovery (Always Open!) -->
   <section id="mapua-noticeboard" class="sec almanac-sec" aria-labelledby="almanac-title">
@@ -1100,12 +1180,27 @@ footer a:hover{text-decoration:underline}
     </div>
     <div style="text-align:right">
       <div>2B Iwa Street, Māpua 7005, Nelson Tasman</div>
-      <div style="margin-top:4px"><a href="/choosing-a-hat/">Hat Flowchart</a> · <a href="/materials/straw/">Materials</a> · <a href="/wholesale/">Wholesale</a> · © <span id="yr">2026</span> Serious Straws</div>
+      <div style="margin-top:4px"><a href="/choosing-a-hat/">Seagull Hat Guide</a> · <a href="/materials/straw/">Materials</a> · <a href="/wholesale/">Wholesale</a> · © <span id="yr">2026</span> Serious Straws</div>
     </div>
   </div>
 </footer>
 
 <script>
+// Gerald's homepage wisdom cycler
+(()=>{
+  const btn=document.getElementById('gerald-wisdom'),say=document.getElementById('gerald-home-say');
+  if(!btn||!say)return;
+  const QUOTES=[
+    '“Ahem. I’m Gerald. I take hats—and hot chips—very seriously. Ready for step one?”',
+    '“Rule #1 of Māpua Wharf: if a friend says ‘ooh’ when you try it on, that’s legally binding.”',
+    '“Between sizes? Always go up one. Comfy beats squashy—especially in a Tasman sea breeze.”',
+    '“A two-hat household is a happy household. One for the wharf, one for the garden.”',
+    '“The Wharf Twirl Test never lies. Spin once, smile twice, keep your flat white unspilled.”'
+  ];
+  let idx=0;
+  btn.addEventListener('click',()=>{idx=(idx+1)%QUOTES.length;say.textContent=QUOTES[idx];});
+})();
+
 // Mobile navigation drawer
 (()=>{
   const header=document.querySelector('header'),button=document.getElementById('ss-mobile-menu'),nav=document.getElementById('ss-main-nav');
