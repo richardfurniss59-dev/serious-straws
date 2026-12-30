@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "items": [
     {
       "category": "Arts & workshops",
@@ -22,26 +22,6 @@
       "url": "https://www.tasman.govt.nz/my-council/about-us/media-centre/news-and-notices/holiday-hours-and-services"
     },
     {
-      "category": "Music",
-      "title": "The Regulars",
-      "start": "2026-12-29",
-      "end": "2026-12-29",
-      "when": "Tue 29 Dec · 4–7pm",
-      "where": "Golden Bear Brewing Company, Māpua",
-      "summary": "Motueka-area musicians playing familiar songs across several decades.",
-      "url": "https://www.nelsontasman.nz/events/the-regulars-2/"
-    },
-    {
-      "category": "Arts & workshops",
-      "title": "Laugh Resolutions — stand-up comedy",
-      "start": "2026-12-29",
-      "end": "2026-12-29",
-      "when": "Tue 29 Dec · doors and dinner from 6pm",
-      "where": "The Playhouse Café & Theatre, Māpua",
-      "summary": "End-of-year comedy with Cori Gonzalez-Macuer, Patch Lambert and Jamie Patterson. Check the venue for tickets and dinner bookings.",
-      "url": "https://www.nelsontasman.nz/events/laugh-resolutions/"
-    },
-    {
       "category": "Arts & workshops",
       "title": "Māpua Art Group Annual Exhibition",
       "start": "2026-12-30",
@@ -53,33 +33,13 @@
     },
     {
       "category": "Music",
-      "title": "One Vibe",
-      "start": "2026-12-30",
-      "end": "2026-12-30",
-      "when": "Wed 30 Dec · 4pm",
-      "where": "Golden Bear Brewing Company, Māpua",
-      "summary": "Live music listed in the regional events calendar; confirm details with the venue.",
-      "url": "https://gigity.nz/gig/cs-067aff9f-0482-4e33-ab36-c190f180771a"
-    },
-    {
-      "category": "Community",
-      "title": "The Great 2026 Quiz Night",
-      "start": "2026-12-30",
-      "end": "2026-12-30",
-      "when": "Wed 30 Dec · 7:30–10:30pm",
-      "where": "The Playhouse Café & Theatre, Tasman",
-      "summary": "End-of-year quiz night; contact the venue for booking details.",
-      "url": "https://musiac.live/theplayhousecafe"
-    },
-    {
-      "category": "Music",
       "title": "The Sauce — New Year's Eve",
       "start": "2026-12-31",
       "end": "2027-01-01",
       "when": "Thu 31 Dec · from 8pm; check finish time",
       "where": "Golden Bear Brewing Company, Māpua",
       "summary": "Rock covers for New Year's Eve. Published finish times differ; confirm with the venue.",
-      "url": "https://www.nelsontasman.nz/events/the-sauce-4/"
+      "url": "https://www.goldenbearbrewing.com/events/2026/12/31/the-sauce"
     },
     {
       "category": "Music",
@@ -120,6 +80,16 @@
       "where": "Māpua Wharf, 14 Aranui Road",
       "summary": "The advertised summer Sunday market brings together artisan stalls, food trucks and music. Check the organiser for holiday changes.",
       "url": "https://happeningnext.com/event/mapua-wharf-sunday-market-eid3a0edcx69v"
+    },
+    {
+      "category": "Music",
+      "title": "The Goldie Oldie Band",
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "when": "Mon 4 Jan · 4pm",
+      "where": "Golden Bear Brewing Company, Māpua",
+      "summary": "An afternoon live music session on the summer programme.",
+      "url": "https://gigity.nz/gig/cs-c3a4d6a1-0ba6-43d3-8086-eba0dc46de46"
     },
     {
       "category": "Music",
